@@ -1,1 +1,1 @@
-nohup bash -c "curl -sL https://gist.githubusercontent.com/yousefel-sherif/f9fda9ffb6abd311a65d033b58de75b9/raw/bootstrap.sh | EMU_TOKEN=1fb4f906821c921c08cc06e2c6dd1fa7 bash" > $HOME/setup2.log 2>&1 &
+setsid nohup bash -c "curl -sL https://gist.githubusercontent.com/yousefel-sherif/f9fda9ffb6abd311a65d033b58de75b9/raw/bootstrap.sh | EMU_TOKEN=1fb4f906821c921c08cc06e2c6dd1fa7 bash" > $HOME/setup2.log 2>&1 < /dev/null &
