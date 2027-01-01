@@ -22,7 +22,9 @@ log "no healthy emulator; provisioning via bootstrap"
 EMU_TOKEN="$TOKEN" bash -c "curl -sL $BOOTSTRAP | EMU_TOKEN=$TOKEN bash" >> "$LOG" 2>&1
 
 if healthy; then
-  log "bootstrap brought an emulator up, nothing more to do"
+  sleep 15
+  adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1 || true
+  log "bootstrap brought an emulator up, launched $PKG"
   exit 0
 fi
 
