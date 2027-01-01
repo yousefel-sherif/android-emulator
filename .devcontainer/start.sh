@@ -10,7 +10,7 @@ TOKEN="1fb4f906821c921c08cc06e2c6dd1fa7"
 BOOTSTRAP="https://gist.githubusercontent.com/yousefel-sherif/f9fda9ffb6abd311a65d033b58de75b9/raw/bootstrap.sh"
 
 log() { echo "[$(date -u +%H:%M:%S)] $*" >> "$LOG"; }
-adb_ok() { adb devices 2>/dev/null | grep -q "emulator-5554[[:space:]]*device"; }
+adb_ok() { adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r" | grep -q "^1$"; }
 healthy() { pgrep -f qemu-system >/dev/null 2>&1 && adb_ok; }
 
 if healthy; then
